@@ -101,7 +101,7 @@ Query parameters do not impact how a request is mapped to a handler method. The 
 
 An *HttpController* has a few implicit variables. First, every *HttpController* has a property *resourceRequest* - this is the request instance it is processing. Additionally, every controller instance has a *requestBody* property that contains a parsed HTTP request body, if one was submitted.
 
-Request bodies are parsed according to the controller's *acceptedContentType* property. By default, this property contains ContentType.JSON. When a handler method is called, the *requestBody* has already been parsed according to the matching *acceptedContentType* - thus, if a request has a JSON object request body, the *reqeustBody* property will be a *Map* of that data.
+Request bodies are parsed according to the controller's *acceptedContentType* property. By default, this property contains ContentType.JSON. When a handler method is called, the *requestBody* has already been parsed according to the matching *acceptedContentType* - thus, if a request has a JSON object request body, the *requestBody* property will be a *Map* of that data.
 
 If a request is made with a content type that is not accepted, the controller will respond with an Unsupported Media response.
 
@@ -121,7 +121,7 @@ Future<Response> createUser() async {
 }
 ```
 
-Handler methods are meant to be written declaratively, where possible errors generate exceptions that the controller knows how to turn into the appropriate responses. For this purpose, every controller has a *exceptionHandler* property. By default, any exception thrown in a handler method is caught and causes a 500 response to be returned. This behavior can be improved by setting the *exceptionHandler* property of a controller.
+Handler methods are meant to be written declaratively, where possible errors generate exceptions that the controller knows how to turn into the appropriate responses. For this purpose, every controller has an *exceptionHandler* property. By default, any exception thrown in a handler method is caught and causes a 500 response to be returned. This behavior can be improved by setting the *exceptionHandler* property of a controller.
 
 An exception handler is a closure that takes the following form:
 
