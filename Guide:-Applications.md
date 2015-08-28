@@ -69,7 +69,7 @@ class TPipeline implements ApplicationPipeline {
 }
 ```
 
-You may want an application to behave differently depending on some environment differences, for example, an application running in production vs. development. It would not make sense to create separate pipeline types for each environment, rather, it makes more sense to be able to pass some variables to the pipeline to be used in *attachTo*. You can the *Application.configuration.pipelineOptions* property to be a map that the pipeline will receive in its *options* property prior to executing *attachTo*.
+You may want an application to behave differently depending on some environment differences, for example, an application running in production vs. development. It would not make sense to create separate pipeline types for each environment, rather, it makes more sense to be able to pass some variables to the pipeline to be used in *attachTo*. You can set the *Application.configuration.pipelineOptions* property to be a map that the pipeline will receive in its *options* property prior to executing *attachTo*.
 
 ```
 main() async {
